@@ -1,0 +1,93 @@
+---
+title: "Evaluating AI analysts with question pairs"
+author: "Sophie Bennett"
+date: "2026-12-27"
+description: "How small changes in wording and meaning can reveal weaknesses that are concealed in aggregate accuracy."
+output: html_document
+---
+
+*How small changes in wording and meaning can reveal weaknesses that are concealed in aggregate accuracy.*
+
+For data teams building an AI analyst, a decent starting point for evaluating it is to go back through historical data asks. In these asks we find a ready-made set of questions, phrased in much the same way as people are likely to ask them, and in many cases someone has already written the SQL to answer them.
+
+The temptation is to pull together as large a test set as possible and get started. Given the time it can take to establish and verify the correct answer to each question, it’s worth considering what we stand to learn from adding the next 100 questions.
+
+Even if the set of historical requests is selected to be varied, it can be difficult to learn from. If two questions differ in their phrasing, the metrics involved and the analytical logic required, the fact that the analyst gets one right and the other wrong tells us relatively little about where its capabilities fall short. Deliberately structuring the relationships between questions can make the evaluation more informative.
+
+If the aim of evaluating an AI analyst is to improve it, we need to understand not just how well it performs overall, but where its strengths and weaknesses lie. We can draw on the field of educational assessment here. In the case of a maths test, for example, marking the test may be relatively straightforward, but setting a good one is considerably more difficult.
+
+A hundred questions on multiplication will tell us relatively little about the breadth of a pupil’s mathematical ability. Equally, a test could cover the curriculum very well and a score of 65% would still give the teacher little indication of where a student’s misconceptions come from.
+
+The first example illustrates a problem of representativeness: does the test cover the range of capabilities we care about? The second illustrates a problem of diagnostic value: can we use the test results to identify specific gaps in performance? Both considerations apply when evaluating an AI analyst. The second becomes particularly important if the aim is to improve the analyst.
+
+For the purposes of this article I’m going to stick to data queries for which we can agree on a correct answer. What constitutes a good answer to a question such as ‘Why has conversion dropped?’ warrants a separate discussion.
+
+## Two equally accurate AI analysts
+
+A customer sends messages at 10:00, 10:15 and 10:19. An agent replies at 10:20.
+
+Here’s how two hypothetical AI analysts respond to four questions about this conversation, each asked independently. Answers are in minutes.
+
+| Question | Correct answer | Analyst 1 | Analyst 2 |
+| --- | --- | --- | --- |
+| A. How long was there between the customer’s first message and the agent’s reply? | 20 | 20 | 20 |
+| B. When the agent replied, how long had it been since the customer got in touch? | 20 | 20 | 1 |
+| C. How long was there between the customer’s last message and the agent’s reply? | 1 | 20 | 1 |
+| D. When the agent replied, how long had it been since the customer’s most recent message? | 1 | 20 | 20 |
+
+Both analysts answer 50% of the questions correctly.
+
+Analyst 1 consistently measures from the first message, even when explicitly asked about the last. Analyst 2 gets both questions right where the words ‘first’ and ‘last’ are used, and both wrong when the questions are rephrased.
+
+## What can we learn from pairs of questions?
+
+The four questions allow us to make two types of comparison.
+
+- **Same meaning, different wording (A and B, C and D).** Does the analyst give the same answer when the question is paraphrased? This tests *invariance* to changes in wording.
+
+- **Different meaning (A and C, B and D).** Does the analyst change its answer when we change which message we’re asking about? This tests *sensitivity* to changes in meaning.
+
+([Ribeiro et al. (2020)](https://aclanthology.org/2020.acl-main.442/) proposed a similar approach to behavioural testing of language models in their CheckList framework).
+
+We can calculate **pairwise accuracy** as the proportion of pairs for which the analyst answers both questions correctly. We can also look at how often the two answers are the same or different, irrespective of whether either is correct.
+
+| Measure | Analyst 1 | Analyst 2 |
+| --- | --- | --- |
+| Accuracy across individual questions | 2/4 | 2/4 |
+| Pairwise accuracy across all four pairs | 1/4 | 1/4 |
+| Pairwise accuracy for paraphrases | 1/2 | 0/2 |
+| Pairwise accuracy where the meaning changed | 0/2 | 1/2 |
+| Paraphrase consistency (same answer) | 2/2 | 0/2 |
+| Semantic sensitivity (different answers where expected) | 0/2 | 2/2 |
+
+In this example, overall pairwise accuracy is identical for the two analysts. It’s only when we split it out by type of pair that the differences become apparent.
+
+There’s also a limitation to interpreting either of the last two measures in isolation. Analyst 1 is perfectly consistent across paraphrases, including when it’s consistently wrong. Analyst 2 scores 100% on sensitivity despite getting the answers to B and D exactly the wrong way round.
+
+## What would we change?
+
+If an analyst repeatedly defaulted to the same calculation despite changes in the meaning of the question, as Analyst 1 did (potentially indicating unclear metric definitions or a need to add further definitions), one place to look would be the metric definitions available to the analyst. How clearly does the documentation distinguish between the company’s standard definition of response time and other ways of calculating it?
+
+Another option would be to add examples to the prompt of very similar requests that require different calculations. It would then be particularly interesting to see what happens to performance on the paraphrases. In encouraging the analyst to pay closer attention to small differences in wording, have we made it more likely to interpret a change in phrasing as a change in meaning?
+
+For Analyst 2, it might be more useful to compare the terminology in the documentation with the language people use in data requests. If the metric definition refers exclusively to ‘first messages’, it would be worth testing whether including phrases such as ‘when the customer got in touch’ improves performance.
+
+This is where deliberately structured evaluations add value over a set of randomly selected historical requests. They tell us not just how well the analyst performs, but where improvements are needed, and give us specific hypotheses about changes to the prompt or context that we can then test.
+
+Once we’ve used these question groups to identify weaknesses and make changes to the analyst, we also need to assess whether those changes generalise. When creating a holdout set for this purpose, it’s therefore worth holding out entire question groups rather than individual questions within a group.
+
+## Additional considerations
+
+The choice of data matters when we design question groups like these. Had the customer sent only the 10:00 message, Analyst 1 could have used the wrong SQL for half the questions and scored 100%.
+
+There’s a useful idea here from [hinge questions in teaching](https://educationendowmentfoundation.org.uk/public/files/Diagnostic_Assessment_Tool.pdf). In a multiple-choice question, the teacher can select wrong answers that reflect particular misconceptions. We can do something similar by choosing data that gives plausible but incorrect calculations distinct results. An answer of one minute to question A, for instance, gives us a fairly good indication of what to check in the SQL.
+
+In practice, this might involve identifying examples in the company’s data where the distinction matters, or running the same SQL against a few deliberately constructed datasets. Remove the 10:19 message and the time from the last message should increase to five minutes. The time from the first should stay at 20.
+
+It’s also worth asking *exactly the same question* several times. If the analyst gives different answers on successive attempts, how much of the variation we see across paraphrases can we reasonably attribute to the wording?
+
+## Building the evaluation set
+
+Now, this isn’t to say that we shouldn’t use historical data asks as the basis for an evaluation set. There’s still a good case for keeping a representative sample of historical requests to estimate performance in practice. These requests are valuable because they reflect what the business is interested in. But by using them as a starting point and deliberately constructing variations, we can retain that relevance while learning more about the analyst’s capabilities.
+
+Coming back to the question of how we allocate our time when building an evaluation set, there is still a case for making it large, particularly if we want to understand how well the analyst performs across different areas of the business. Having worked through a few requests in the way described here, we could use these as examples for an LLM to generate variations on other historical data asks, leaving us to review the questions and verify their answers. A relatively small amount of time spent on test design could therefore inform the construction of a much larger evaluation set.

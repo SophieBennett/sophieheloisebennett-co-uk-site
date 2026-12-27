@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="author" content="Dr Sophie Bennett">
+    <meta name="description" content="How small changes in wording and meaning can reveal weaknesses that are concealed in aggregate accuracy.">
+    <meta name="keywords" content="data science,experimentation,statistics,data visualisation">
+
+    <meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Evaluating AI analysts with question pairs"/>
+<meta name="twitter:description" content="How small changes in wording and meaning can reveal weaknesses that are concealed in aggregate accuracy."/>
+
+    <meta property="og:title" content="Evaluating AI analysts with question pairs" />
+<meta property="og:description" content="How small changes in wording and meaning can reveal weaknesses that are concealed in aggregate accuracy." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.sophieheloisebennett.com/posts/evaluating-ai-analysts-with-question-pairs/" /><meta property="article:section" content="posts" />
+<meta property="article:published_time" content="2026-12-27T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-27T00:00:00+00:00" />
+
+
+    
+      <base href="https://www.sophieheloisebennett.com/posts/evaluating-ai-analysts-with-question-pairs/">
+    
+    <title>
+  Evaluating AI analysts with question pairs · Dr Sophie Bennett
+</title>
+
+    
+      <link rel="canonical" href="https://www.sophieheloisebennett.com/posts/evaluating-ai-analysts-with-question-pairs/">
+    
+
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700%7CMerriweather:300,700%7CSource+Code+Pro:400,700" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css" integrity="sha384-KA6wR/X5RY4zFAHpv/CnoG2UW1uogYfdnP67Uv7eULvTveboZJg0qUpmJZb5VqzN" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" integrity="sha256-l85OmPOjvil/SOvVt3HnSSjzF1TUMyT9eV0c2BzEGzU=" crossorigin="anonymous" />
+
+    
+      
+      
+      <link rel="stylesheet" href="https://www.sophieheloisebennett.com/css/coder.min.ed86bdf30a2eb89a4275c19c4dbc7049cf9a6a03703e463e764a543757068405.css" integrity="sha256-7Ya98wouuJpCdcGcTbxwSc&#43;aagNwPkY&#43;dkpUN1cGhAU=" crossorigin="anonymous" media="screen" />
+    
+
+    
+
+    
+
+    
+      <link rel="stylesheet" href="https://www.sophieheloisebennett.com/css/custom.css" />
+    
+
+    
+
+    
+
+    <link rel="icon" type="image/png" href="https://www.sophieheloisebennett.com/images/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="https://www.sophieheloisebennett.com/images/favicon-16x16.png" sizes="16x16">
+
+    <meta name="generator" content="Hugo 0.111.3">
+  </head>
+
+  
+  
+  <body class="colorscheme-light">
+    <main class="wrapper">
+      <nav class="navigation">
+  <section class="container">
+    <a class="navigation-title" href="https://www.sophieheloisebennett.com/">
+      Dr Sophie Bennett
+    </a>
+    
+    <input type="checkbox" id="menu-toggle" />
+    <label class="menu-button float-right" for="menu-toggle"><i class="fas fa-bars"></i></label>
+    <ul class="navigation-list">
+      
+        
+          <li class="navigation-item">
+            <a class="navigation-link" href="https://www.sophieheloisebennett.com/about/">About</a>
+          </li>
+        
+          <li class="navigation-item">
+            <a class="navigation-link" href="https://www.sophieheloisebennett.com/posts/">Blog</a>
+          </li>
+        
+          <li class="navigation-item">
+            <a class="navigation-link" href="https://www.sophieheloisebennett.com/playground/">Playground</a>
+          </li>
+        
+          <li class="navigation-item">
+            <a class="navigation-link" href="https://www.sophieheloisebennett.com/contact/">Contact me</a>
+          </li>
+        
+      
+      
+    </ul>
+    
+  </section>
+</nav>
+
+
+      <div class="content">
+        
+  <section class="container post">
+    <article>
+      <header>
+        <div class="post-title">
+          <h1 class="title">Evaluating AI analysts with question pairs</h1>
+        </div>
+        <div class="post-meta">
+          <div class="date">
+            <span class="posted-on">
+              <i class="fas fa-calendar"></i>
+              <time datetime='2026-12-27T00:00:00Z'>
+                December 27, 2026
+              </time>
+            </span>
+            <span class="reading-time">
+              <i class="fas fa-clock"></i>
+              7-minute read
+            </span>
+          </div>
+          
+          
+        </div>
+      </header>
+
+      <div>
+        
+        <div class="post-content">
+<p><em>How small changes in wording and meaning can reveal weaknesses that are concealed in aggregate accuracy.</em></p>
+<p>For data teams building an AI analyst, a decent starting point for evaluating it is to go back through historical data asks. In these asks we find a ready-made set of questions, phrased in much the same way as people are likely to ask them, and in many cases someone has already written the SQL to answer them.</p>
+<p>The temptation is to pull together as large a test set as possible and get started. Given the time it can take to establish and verify the correct answer to each question, it’s worth considering what we stand to learn from adding the next 100 questions.</p>
+<p>Even if the set of historical requests is selected to be varied, it can be difficult to learn from. If two questions differ in their phrasing, the metrics involved and the analytical logic required, the fact that the analyst gets one right and the other wrong tells us relatively little about where its capabilities fall short. Deliberately structuring the relationships between questions can make the evaluation more informative.</p>
+<p>If the aim of evaluating an AI analyst is to improve it, we need to understand not just how well it performs overall, but where its strengths and weaknesses lie. We can draw on the field of educational assessment here. In the case of a maths test, for example, marking the test may be relatively straightforward, but setting a good one is considerably more difficult.</p>
+<p>A hundred questions on multiplication will tell us relatively little about the breadth of a pupil’s mathematical ability. Equally, a test could cover the curriculum very well and a score of 65% would still give the teacher little indication of where a student’s misconceptions come from.</p>
+<p>The first example illustrates a problem of representativeness: does the test cover the range of capabilities we care about? The second illustrates a problem of diagnostic value: can we use the test results to identify specific gaps in performance? Both considerations apply when evaluating an AI analyst. The second becomes particularly important if the aim is to improve the analyst.</p>
+<p>For the purposes of this article I’m going to stick to data queries for which we can agree on a correct answer. What constitutes a good answer to a question such as ‘Why has conversion dropped?’ warrants a separate discussion.</p>
+<h2 id="two-equally-accurate-ai-analysts">Two equally accurate AI analysts</h2>
+<p>A customer sends messages at 10:00, 10:15 and 10:19. An agent replies at 10:20.</p>
+<p>Here’s how two hypothetical AI analysts respond to four questions about this conversation, each asked independently. Answers are in minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Correct answer</th>
+<th>Analyst 1</th>
+<th>Analyst 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A. How long was there between the customer’s first message and the agent’s reply?</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>B. When the agent replied, how long had it been since the customer got in touch?</td>
+<td>20</td>
+<td>20</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>C. How long was there between the customer’s last message and the agent’s reply?</td>
+<td>1</td>
+<td>20</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>D. When the agent replied, how long had it been since the customer’s most recent message?</td>
+<td>1</td>
+<td>20</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p>Both analysts answer 50% of the questions correctly.</p>
+<p>Analyst 1 consistently measures from the first message, even when explicitly asked about the last. Analyst 2 gets both questions right where the words ‘first’ and ‘last’ are used, and both wrong when the questions are rephrased.</p>
+<h2 id="what-can-we-learn-from-pairs-of-questions">What can we learn from pairs of questions?</h2>
+<p>The four questions allow us to make two types of comparison.</p>
+<ul>
+<li><p><strong>Same meaning, different wording (A and B, C and D).</strong> Does the analyst give the same answer when the question is paraphrased? This tests <em>invariance</em> to changes in wording.</p></li>
+<li><p><strong>Different meaning (A and C, B and D).</strong> Does the analyst change its answer when we change which message we’re asking about? This tests <em>sensitivity</em> to changes in meaning.</p></li>
+</ul>
+<p>(<a href="https://aclanthology.org/2020.acl-main.442/">Ribeiro et al. (2020)</a> proposed a similar approach to behavioural testing of language models in their CheckList framework).</p>
+<p>We can calculate <strong>pairwise accuracy</strong> as the proportion of pairs for which the analyst answers both questions correctly. We can also look at how often the two answers are the same or different, irrespective of whether either is correct.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Analyst 1</th>
+<th>Analyst 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Accuracy across individual questions</td>
+<td>2/4</td>
+<td>2/4</td>
+</tr>
+<tr class="even">
+<td>Pairwise accuracy across all four pairs</td>
+<td>1/4</td>
+<td>1/4</td>
+</tr>
+<tr class="odd">
+<td>Pairwise accuracy for paraphrases</td>
+<td>1/2</td>
+<td>0/2</td>
+</tr>
+<tr class="even">
+<td>Pairwise accuracy where the meaning changed</td>
+<td>0/2</td>
+<td>1/2</td>
+</tr>
+<tr class="odd">
+<td>Paraphrase consistency (same answer)</td>
+<td>2/2</td>
+<td>0/2</td>
+</tr>
+<tr class="even">
+<td>Semantic sensitivity (different answers where expected)</td>
+<td>0/2</td>
+<td>2/2</td>
+</tr>
+</tbody>
+</table>
+<p>In this example, overall pairwise accuracy is identical for the two analysts. It’s only when we split it out by type of pair that the differences become apparent.</p>
+<p>There’s also a limitation to interpreting either of the last two measures in isolation. Analyst 1 is perfectly consistent across paraphrases, including when it’s consistently wrong. Analyst 2 scores 100% on sensitivity despite getting the answers to B and D exactly the wrong way round.</p>
+<h2 id="what-would-we-change">What would we change?</h2>
+<p>If an analyst repeatedly defaulted to the same calculation despite changes in the meaning of the question, as Analyst 1 did (potentially indicating unclear metric definitions or a need to add further definitions), one place to look would be the metric definitions available to the analyst. How clearly does the documentation distinguish between the company’s standard definition of response time and other ways of calculating it?</p>
+<p>Another option would be to add examples to the prompt of very similar requests that require different calculations. It would then be particularly interesting to see what happens to performance on the paraphrases. In encouraging the analyst to pay closer attention to small differences in wording, have we made it more likely to interpret a change in phrasing as a change in meaning?</p>
+<p>For Analyst 2, it might be more useful to compare the terminology in the documentation with the language people use in data requests. If the metric definition refers exclusively to ‘first messages’, it would be worth testing whether including phrases such as ‘when the customer got in touch’ improves performance.</p>
+<p>This is where deliberately structured evaluations add value over a set of randomly selected historical requests. They tell us not just how well the analyst performs, but where improvements are needed, and give us specific hypotheses about changes to the prompt or context that we can then test.</p>
+<p>Once we’ve used these question groups to identify weaknesses and make changes to the analyst, we also need to assess whether those changes generalise. When creating a holdout set for this purpose, it’s therefore worth holding out entire question groups rather than individual questions within a group.</p>
+<h2 id="additional-considerations">Additional considerations</h2>
+<p>The choice of data matters when we design question groups like these. Had the customer sent only the 10:00 message, Analyst 1 could have used the wrong SQL for half the questions and scored 100%.</p>
+<p>There’s a useful idea here from <a href="https://educationendowmentfoundation.org.uk/public/files/Diagnostic_Assessment_Tool.pdf">hinge questions in teaching</a>. In a multiple-choice question, the teacher can select wrong answers that reflect particular misconceptions. We can do something similar by choosing data that gives plausible but incorrect calculations distinct results. An answer of one minute to question A, for instance, gives us a fairly good indication of what to check in the SQL.</p>
+<p>In practice, this might involve identifying examples in the company’s data where the distinction matters, or running the same SQL against a few deliberately constructed datasets. Remove the 10:19 message and the time from the last message should increase to five minutes. The time from the first should stay at 20.</p>
+<p>It’s also worth asking <em>exactly the same question</em> several times. If the analyst gives different answers on successive attempts, how much of the variation we see across paraphrases can we reasonably attribute to the wording?</p>
+<h2 id="building-the-evaluation-set">Building the evaluation set</h2>
+<p>Now, this isn’t to say that we shouldn’t use historical data asks as the basis for an evaluation set. There’s still a good case for keeping a representative sample of historical requests to estimate performance in practice. These requests are valuable because they reflect what the business is interested in. But by using them as a starting point and deliberately constructing variations, we can retain that relevance while learning more about the analyst’s capabilities.</p>
+<p>Coming back to the question of how we allocate our time when building an evaluation set, there is still a case for making it large, particularly if we want to understand how well the analyst performs across different areas of the business. Having worked through a few requests in the way described here, we could use these as examples for an LLM to generate variations on other historical data asks, leaving us to review the questions and verify their answers. A relatively small amount of time spent on test design could therefore inform the construction of a much larger evaluation set.</p>
+</div>
+
+      </div>
+
+
+      <footer>
+        
+
+
+        
+        
+        
+      </footer>
+    </article>
+
+    
+  </section>
+
+      </div>
+
+      <script src="//yihui.org/js/math-code.js"></script>
+<script async
+src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<footer class="footer">
+  <section class="container">
+    
+    
+      
+        © 2019 - 2026
+      
+       Dr Sophie Bennett 
+    
+    
+       · 
+      Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    
+    
+  </section>
+</footer>
+
+    </main>
+
+    
+
+  </body>
+
+</html>

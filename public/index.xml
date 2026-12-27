@@ -6,7 +6,14 @@
     <description>Recent content on Dr Sophie Bennett</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 20 Apr 2021 00:00:00 +0000</lastBuildDate><atom:link href="https://www.sophieheloisebennett.com/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://www.sophieheloisebennett.com/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Evaluating AI analysts with question pairs</title>
+      <link>https://www.sophieheloisebennett.com/posts/evaluating-ai-analysts-with-question-pairs/</link>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://www.sophieheloisebennett.com/posts/evaluating-ai-analysts-with-question-pairs/</guid>
+      <description>How small changes in wording and meaning can reveal weaknesses that are concealed in aggregate accuracy.</description>
+    </item>
     <item>
       <title>Common Data Cleaning Mistakes... and How to Prevent Them</title>
       <link>https://www.sophieheloisebennett.com/posts/common-data-cleaning-mistakes/</link>
